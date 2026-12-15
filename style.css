@@ -4,3 +4,5 @@
 .danger{background:#fff0ef;color:#a52a20;border:1px solid #f2c7c3;padding:8px 12px;border-radius:8px;font-weight:800}.danger:hover{background:#fce0dd}.school-tile .textbtn{text-align:left;display:grid;gap:8px;color:#183454;text-decoration:none}.school-tile .delete-school{justify-self:start}.school-tile{cursor:default}.school-tile:hover{transform:none}
 
 .stream-section{margin:18px 0;padding:16px;border:1px solid #d8e2ef;border-radius:12px;background:#f8fbff}.stream-section h3{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#173a66}.stream-count{font-size:.82rem;font-weight:600;color:#52657e}
+
+.tool-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.tool-actions input{flex:1;min-width:220px}.utility-panel h2{margin-top:0}.forgot{display:inline-block;margin-top:12px}.stream-section{break-inside:avoid}
