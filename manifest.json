@@ -1,0 +1,19 @@
+{
+  "name": "Brighter Future Academy",
+  "short_name": "Brighter Future",
+  "description": "Examination Registration & Management System",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fb",
+  "theme_color": "#102b52",
+  "icons": [
+    {
+      "src": "./icons/bfa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
