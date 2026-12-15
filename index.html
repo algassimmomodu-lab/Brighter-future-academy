@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102b52">
+  <title>Brighter Future Academy | Examination Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">BFA</div>
+      <p class="eyebrow">BRIGHTER FUTURE ACADEMY</p>
+      <h1>Examination Management</h1>
+      <p class="muted">Authorised administrator access only.</p>
+      <form id="loginForm">
+        <label>Email address<input id="email" type="email" autocomplete="username" required value="brighterfuturewilliemarrah@gmail.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Enter your private password"></label>
+        <button class="primary full" type="submit">Sign in securely</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+    </section>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small">BFA</div><div><b>Brighter Future</b><small>Academy</small></div></div>
+      <nav>
+        <button class="nav active" data-page="overview">Overview</button>
+        <button class="nav" data-page="schools">Schools</button>
+        <button class="nav" data-page="candidates">Candidates</button>
+        <button class="nav" data-page="payments">Payments</button>
+        <button class="nav" data-page="subjects">Subjects</button>
+      </nav>
+      <div class="side-bottom"><span>Administrator</span><b>Willie Marrah</b><button id="logoutBtn" class="logout">Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">ADMINISTRATOR WORKSPACE</p><h1 id="pageTitle">Overview</h1></div><div class="user-pill">WM <span>Willie Marrah</span></div></header>
+      <div id="notice" class="notice hidden"></div>
+      <section id="page-overview" class="page">
+        <div class="stats">
+          <article class="stat"><span>Total schools</span><strong id="statSchools">0</strong></article>
+          <article class="stat"><span>Total candidates</span><strong id="statCandidates">0</strong></article>
+          <article class="stat"><span>Payments received</span><strong id="statPaid">NLe 0.00</strong></article>
+          <article class="stat"><span>Outstanding balance</span><strong id="statBalance">NLe 0.00</strong></article>
+        </div>
+        <h2>Examination sections</h2>
+        <div class="exam-grid">
+          <article class="exam-card"><span>NPSE</span><h3>National Primary School Examination</h3><p id="npseCount">0 candidates</p></article>
+          <article class="exam-card"><span>BECE</span><h3>Basic Education Certificate Examination</h3><p id="beceCount">0 candidates</p></article>
+          <article class="exam-card"><span>WASSCE</span><h3>West African Senior School Certificate Examination</h3><p id="wassceCount">0 candidates</p></article>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Recent registrations</h2><button class="secondary" data-go="candidates">View candidates</button></div><div id="recentList" class="table-wrap"></div></div>
+      </section>
+
+      <section id="page-schools" class="page hidden">
+        <div class="panel">
+          <h2>Create a school</h2>
+          <form id="schoolForm" class="form-grid">
+            <label>School name *<input name="school_name" required></label><label>School code<input name="school_code"></label>
+            <label>Address<input name="address"></label><label>Contact person<input name="contact_person"></label>
+            <label>Phone number<input name="phone"></label><label>Email<input name="email" type="email"></label>
+            <button class="primary" type="submit">Save school</button>
+          </form>
+        </div>
+        <div class="panel"><h2>Registered schools</h2><div id="schoolsList" class="table-wrap"></div></div>
+      </section>
+
+      <section id="page-candidates" class="page hidden">
+        <div class="panel">
+          <h2>Register a candidate</h2>
+          <form id="candidateForm" class="form-grid">
+            <label>First name *<input name="first_name" required></label><label>Middle name<input name="middle_name"></label>
+            <label>Last name *<input name="last_name" required></label><label>Date of birth<input name="date_of_birth" type="date"></label>
+            <label>Sex<select name="sex"><option value="">Select</option><option>Male</option><option>Female</option></select></label>
+            <label>Parent/guardian<input name="guardian_name"></label><label>Guardian phone<input name="guardian_phone"></label>
+            <label>Candidate photograph<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <label>School *<select name="school_id" id="candidateSchool" required></select></label>
+            <label>Examination *<select name="examination_id" id="candidateExam" required></select></label>
+            <label>Examination year *<input name="examination_year" type="number" min="2026" max="2100" value="2027" required></label>
+            <label>Registration fee (NLe) *<input name="amount_due" type="number" min="0" step="0.01" value="0" required></label>
+            <button class="primary" type="submit">Register candidate</button>
+          </form>
+          <p class="hint">Candidate and registration numbers are generated automatically. Subjects can be added in the Subjects section.</p>
+        </div>
+        <div class="panel"><h2>Candidate records</h2><div id="candidatesList" class="table-wrap"></div></div>
+      </section>
+
+      <section id="page-payments" class="page hidden">
+        <div class="panel"><h2>Record a payment</h2>
+          <form id="paymentForm" class="form-grid">
+            <label>Candidate registration *<select id="paymentRegistration" name="registration_id" required></select></label>
+            <label>Amount received (NLe) *<input name="amount" type="number" min="0.01" step="0.01" required></label>
+            <label>Payment method<select name="payment_method"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Other</option></select></label>
+            <label>Payment reference<input name="payment_reference"></label>
+            <label>Payment date<input name="payment_date" type="datetime-local"></label>
+            <button class="primary" type="submit">Record payment & create receipt</button>
+          </form>
+        </div>
+        <div class="panel"><h2>Payment history</h2><div id="paymentsList" class="table-wrap"></div></div>
+      </section>
+
+      <section id="page-subjects" class="page hidden">
+        <div class="panel"><h2>Manage examination subjects</h2>
+          <form id="subjectForm" class="form-grid">
+            <label>Examination<select id="subjectExam" name="examination_id" required></select></label>
+            <label>Subject name<input name="subject_name" required placeholder="e.g. English Language"></label>
+            <button class="primary" type="submit">Add subject</button>
+          </form>
+          <p class="hint">Add the current approved subject list for each examination. Subject choices can then be associated with candidates in the next update.</p>
+        </div>
+        <div class="panel"><h2>Available subjects</h2><div id="subjectsList" class="table-wrap"></div></div>
+      </section>
+      <footer>Brighter Future Academy · Examination Registration & Management System</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
