@@ -6,3 +6,4 @@
 .stream-section{margin:18px 0;padding:16px;border:1px solid #d8e2ef;border-radius:12px;background:#f8fbff}.stream-section h3{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#173a66}.stream-count{font-size:.82rem;font-weight:600;color:#52657e}
 
 .tool-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.tool-actions input{flex:1;min-width:220px}.utility-panel h2{margin-top:0}.forgot{display:inline-block;margin-top:12px}.stream-section{break-inside:avoid}
+.backup-due{color:#9a4b08;font-weight:800}.backup-ok{color:#247044;font-weight:700}
